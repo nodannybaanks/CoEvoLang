@@ -1,0 +1,12 @@
+*.py linguist-language=Python
+*.rb linguist-language=Ruby
+*.js linguist-language=JavaScript
+*.c linguist-language=C
+*.go linguist-language=Go
+*.rs linguist-language=Rust
+*.hs linguist-language=Haskell
+*.erl linguist-language=Erlang
+*.pl linguist-language=Prolog
+*.v linguist-language=Verilog
+tests linguist-language=Python
+*.md linguist-documentation
