@@ -1,51 +1,51 @@
 # CoEvoLang
 
-Ten tiny, independent language engines sharing one boring boundary.
+Diez engines diminutos e independientes que comparten una frontera aburrida.
 
-Each engine is one file. There is no registry, plugin system, framework, or
-private dependency. A host sends one JSON object on stdin and receives one JSON
-object on stdout.
+Cada engine vive en un solo archivo. No hay registro, sistema de plugins,
+framework ni dependencia privada. El host envía un objeto JSON por stdin y
+recibe otro objeto JSON por stdout.
 
-## Protocol
+## Protocolo
 
-Request:
+Petición:
 
 ```json
 {"op":"echo","value":"hello"}
 ```
 
-Responses use `ok`, `engine`, and either `value` or `error`:
+Las respuestas usan `ok`, `engine` y uno de estos campos: `value` o `error`:
 
 ```json
 {"ok":true,"engine":"python","value":"hello"}
 ```
 
-Supported operations are `echo`, `reverse`, and `error`. Unknown operations
-return a structured error instead of crashing the host.
+Las operaciones son `echo`, `reverse` y `error`. Las operaciones desconocidas
+devuelven un error estructurado en vez de romper el host.
 
-## Engines
+## Engines incluidos
 
-| Language | File | Shape |
+| Lenguaje | Archivo | Forma |
 |---|---|---|
 | Python | `engines/python.py` | script |
 | Ruby | `engines/ruby.rb` | script |
-| JavaScript | `engines/javascript.js` | Node script |
-| C | `engines/c.c` | native source |
-| Go | `engines/go.go` | native source |
-| Rust | `engines/rust.rs` | native source |
-| Haskell | `engines/haskell.hs` | native source |
-| Erlang | `engines/erlang.erl` | module |
+| JavaScript | `engines/javascript.js` | script Node |
+| C | `engines/c.c` | código nativo |
+| Go | `engines/go.go` | código nativo |
+| Rust | `engines/rust.rs` | código nativo |
+| Haskell | `engines/haskell.hs` | código nativo |
+| Erlang | `engines/erlang.erl` | módulo |
 | Prolog | `engines/prolog.pl` | script |
-| Verilog | `engines/verilog.v` | simulation module |
+| Verilog | `engines/verilog.v` | módulo de simulación |
 
-The protocol is the product. The host does not need to know the guest
-language, runtime, memory model, or implementation style.
+El protocolo es el producto. El host no necesita conocer el lenguaje invitado,
+su runtime, su modelo de memoria ni su estilo de implementación.
 
-## Verification
+## Verificación
 
 ```text
 python tests/verify.py
 ```
 
-This project is an independent educational implementation. It does not import
-or depend on another repository.
+Este proyecto es una implementación educativa e independiente. No importa ni
+depende de ningún otro repositorio.

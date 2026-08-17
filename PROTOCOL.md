@@ -1,29 +1,29 @@
-# CoEvoLang Protocol v1
+# Protocolo CoEvoLang v1
 
-Messages are UTF-8 JSON values terminated by a newline.
+Los mensajes son valores JSON UTF-8 terminados por un salto de línea.
 
-## Request
+## Petición
 
 ```json
 {"op":"echo","value":"any JSON value"}
 ```
 
-`op` must be one of `echo`, `reverse`, or `error`.
+`op` debe ser `echo`, `reverse` o `error`.
 
-## Success
+## Éxito
 
 ```json
 {"ok":true,"engine":"<language>","value":<JSON value>}
 ```
 
-`echo` returns the value unchanged. `reverse` reverses a string and rejects
-other values. `error` deliberately returns a guest error.
+`echo` devuelve el valor sin cambios. `reverse` invierte una cadena y rechaza
+otros valores. `error` devuelve deliberadamente un error del engine.
 
-## Failure
+## Fallo
 
 ```json
 {"ok":false,"engine":"<language>","error":"<stable code>"}
 ```
 
-The host may treat a malformed response or process failure as a transport
-error. The guest must never print logs on stdout.
+El host puede tratar una respuesta mal formada o un fallo del proceso como un
+error de transporte. El engine nunca debe imprimir logs en stdout.
